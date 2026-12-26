@@ -136,13 +136,13 @@ class VaultTestCase(unittest.TestCase):
 
     def test_search_and_filters(self):
         vault = self.init()
-        write(vault / "wiki/concepts/radar.md", page("Radar", "concept", "相控阵 radar antenna 方案。", extra="ownership: self\ntags:\n  - bid-wiki\n"))
+        write(vault / "wiki/concepts/radar.md", page("Radar", "concept", "相控阵 radar antenna 方案。", extra="ownership: self\ntags:\n  - demo-tag\n"))
         write(vault / "wiki/concepts/other.md", page("Other", "entity", "无关内容。"))
         r = run("search", "--vault", str(vault), "--query", "radar 相控阵", "--type", "concept", "--json")
         data = json.loads(r.stdout)
         self.assertEqual(data["total"], 1)
         self.assertTrue(data["hits"][0]["path"].endswith("radar.md"))
-        r = run("search", "--vault", str(vault), "--query", "radar", "--tag", "bid-wiki", "--json")
+        r = run("search", "--vault", str(vault), "--query", "radar", "--tag", "demo-tag", "--json")
         self.assertEqual(json.loads(r.stdout)["total"], 1)
         r = run("search", "--vault", str(vault), "--query", "radar", "--ownership", "reference_only", "--json")
         self.assertEqual(json.loads(r.stdout)["total"], 0)
